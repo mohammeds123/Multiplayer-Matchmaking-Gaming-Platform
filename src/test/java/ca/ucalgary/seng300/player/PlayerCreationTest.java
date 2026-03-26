@@ -53,16 +53,33 @@ public class PlayerCreationTest {
         assertEquals("1111", player.playerId);
     }
 
+    // Setter Tests
+
     @Test
-    void testConstructorWithHighRankSetsRankingCorrectly() {
-        player = new Player();
-        player.playerId = "1111";
-        player.setUsername("testUser");
-        player.setEmail("test@example.com");
-        player.setRanking(Rank.GRANDMASTER);
-        assertEquals(Rank.GRANDMASTER, grandmaster.getRanking(),
-                "Constructor should accept any valid Rank enum value including GRANDMASTER");
+    void testSetUsername() {
+        player.setUsername("newUser");
+        assertEquals("newUser", player.getUsername());
     }
+
+    @Test
+    void testSetEmail() {
+        player.setEmail("new@example.com");
+        assertEquals("new@example.com", player.getEmail());
+    }
+
+    @Test
+    void testSetPassword() {
+        player.setPassword("NewPass456");
+        assertEquals("NewPass456", player.getPassword());
+    }
+
+    @Test
+    void testSetRankingSimple() {
+        player.setRanking(Rank.GOLD);
+        assertEquals(Rank.GOLD, player.getRanking());
+    }
+
+
 
     // ========== Default Constructor Tests ==========
 
