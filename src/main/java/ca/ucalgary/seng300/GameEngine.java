@@ -1,7 +1,5 @@
 package ca.ucalgary.seng300;
 
-import java.util.List;
-
 /**
  * This interface defines the core contract for the two games running on the platform
  * This is for the R&V team to write the classes and implement it
@@ -14,7 +12,7 @@ public interface GameEngine {
      * * @return A fresh GameState object containing the empty board setup
      */
 
-    GameState createInitialState(List<String> playerIds);
+    GameState createInitialState();
 
     /**
      * Checks if a requested move is valid based on the current board state
