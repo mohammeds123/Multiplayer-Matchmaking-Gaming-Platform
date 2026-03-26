@@ -79,6 +79,37 @@ public class PlayerCreationTest {
         assertEquals(Rank.GOLD, player.getRanking());
     }
 
+    //Rank Variants Tests
+
+    @Test
+    void testSetRankingSilver() {
+        player.setRanking(Rank.SILVER);
+        assertEquals(Rank.SILVER, player.getRanking());
+    }
+
+    @Test
+    void testSetRankingPlatinum() {
+        player.setRanking(Rank.PLATINUM);
+        assertEquals(Rank.PLATINUM, player.getRanking());
+    }
+
+    @Test
+    void testSetRankingDiamond() {
+        player.setRanking(Rank.DIAMOND);
+        assertEquals(Rank.DIAMOND, player.getRanking());
+    }
+
+    @Test
+    void testSetRankingMaster() {
+        player.setRanking(Rank.MASTER);
+        assertEquals(Rank.MASTER, player.getRanking());
+    }
+
+    @Test
+    void testSetRankingGrandmaster() {
+        player.setRanking(Rank.GRANDMASTER);
+        assertEquals(Rank.GRANDMASTER, player.getRanking());
+    }
 
 
     // ========== Default Constructor Tests ==========
