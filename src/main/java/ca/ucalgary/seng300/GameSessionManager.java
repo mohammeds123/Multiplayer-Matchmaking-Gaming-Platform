@@ -14,12 +14,10 @@ public class GameSessionManager {
     public static <Player> GameState startGame(String gameType, Player p1, Player p2){
         GameStatus status = GameStatus.SETUP;
         String player1Index = null; //p1.playerId; (get from p1)
+        String player2Index = null;
+        Object boardpayload = null;
 
-        GameState gameState = new GameState();
-        gameState.gameType = gameType;
-        gameState.status = status;
-        gameState.activePlayerIndex = player1Index;
-        gameState.boardPayload = null; //placeholder
+        GameState gameState = new GameState(gameType, status, 0, boardpayload);
 
 
         return gameState;

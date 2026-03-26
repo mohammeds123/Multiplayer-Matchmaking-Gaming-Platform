@@ -1,6 +1,12 @@
 package ca.ucalgary.seng300.Connect4GameEngine;
 
+
+
+import ca.ucalgary.seng300.GameEngine;
+import ca.ucalgary.seng300.GameState;
+
 import java.util.List;
+
 
 /**
  * Connect4Game — the Connect 4 game engine.
@@ -15,28 +21,25 @@ import java.util.List;
  *   This class returns state ONLY. It does NOT call UI, send notifications,
  *   write to databases, or know anything about sessions or lobbies.
  */
-public class Connect4Game implements GameEngine {
+public abstract class Connect4Game implements GameEngine {
 
     // =========================================================================
     // GameEngine interface — thin wrappers only, logic is in private methods
     // =========================================================================
 
-    @Override
-    public Object createInitialState(List<String> players) {
-        return buildInitialState(players);
-    }
+    public GameState createInitialState(List<String> playerIds) {
+        return null;
+    };
 
-    @Override
+
     public boolean validateMove(Object state, Object move) {
         return isMoveValid((Connect4State) state, (Move) move);
     }
 
-    @Override
     public Object applyMove(Object state, Object move) {
         return processMove((Connect4State) state, (Move) move);
     }
 
-    @Override
     public boolean evaluateEnd(Object state) {
         return isGameOver((Connect4State) state);
     }
