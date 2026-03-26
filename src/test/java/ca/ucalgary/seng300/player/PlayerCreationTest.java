@@ -57,7 +57,7 @@ public class PlayerCreationTest {
         player.setUsername("testUser");
         player.setEmail("test@example.com");
         player.setRanking(Rank.GRANDMASTER);
-        assertEquals(Rank.GRANDMASTER, GRANDMASTER.getRanking(),
+        assertEquals(Rank.GRANDMASTER, grandmaster.getRanking(),
                 "Constructor should accept any valid Rank enum value including GRANDMASTER");
     }
 
