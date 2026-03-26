@@ -26,28 +26,31 @@ public class PlayerCreationTest {
         player.setRanking(Rank.BRONZE);
     }
 
+    // Getter tests
+
     @Test
-    void testConstructorSetsUsernameCorrectly() {
-        assertEquals("testUser", player.getUsername(),
-                "Constructor should set the username to the provided value");
+    void testGetUsername() {
+        assertEquals("testUser", player.getUsername());
     }
 
     @Test
-    void testConstructorSetsEmailCorrectly() {
-        assertEquals("test@example.com", player.getEmail(),
-                "Constructor should set the email to the provided value");
+    void testGetEmail() {
+        assertEquals("test@example.com", player.getEmail());
     }
 
     @Test
-    void testConstructorSetsPasswordCorrectly() {
-        assertEquals("Pass123", player.getPassword(),
-                "Constructor should set the password to the provided value");
+    void testGetPassword() {
+        assertEquals("Pass123", player.getPassword());
     }
 
     @Test
-    void testConstructorSetsRankingCorrectly() {
-        assertEquals(Rank.BRONZE, player.getRanking(),
-                "Constructor should set the ranking to the provided value");
+    void testGetRanking() {
+        assertEquals(Rank.BRONZE, player.getRanking());
+    }
+
+    @Test
+    void testGetPlayerId() {
+        assertEquals("1111", player.playerId);
     }
 
     @Test
