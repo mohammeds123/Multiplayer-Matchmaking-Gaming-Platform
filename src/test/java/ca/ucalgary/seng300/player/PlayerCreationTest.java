@@ -112,27 +112,24 @@ public class PlayerCreationTest {
     }
 
 
-    // ========== Default Constructor Tests ==========
+    //Default Constructor Tests
 
     @Test
     void testDefaultConstructorCreatesPlayerWithNullUsername() {
         Player defaultPlayer = new Player();
-        assertNull(defaultPlayer.getUsername(),
-                "Default constructor should leave username as null");
+        assertNull(defaultPlayer.getUsername());
     }
 
     @Test
     void testDefaultConstructorCreatesPlayerWithNullEmail() {
         Player defaultPlayer = new Player();
-        assertNull(defaultPlayer.getEmail(),
-                "Default constructor should leave email as null");
+        assertNull(defaultPlayer.getEmail());
     }
 
     @Test
     void testDefaultConstructorCreatesPlayerWithNullPassword() {
         Player defaultPlayer = new Player();
-        assertNull(defaultPlayer.getPassword(),
-                "Default constructor should leave password as null");
+        assertNull(defaultPlayer.getPassword());
     }
 
     @Test
@@ -142,7 +139,19 @@ public class PlayerCreationTest {
                 "Default constructor should leave ranking as null");
     }
 
-    // ========== PlayerId Tests ==========
+    @Test
+    void testDefaultConstructorNotLoggedIn() {
+        Player defaultPlayer = new Player();
+        assertFalse(defaultPlayer.isLoggedIn());
+    }
+
+    @Test
+    void testPlayerIdDefaultsToNull() {
+        Player defaultPlayer = new Player();
+        assertNull(defaultPlayer.playerId);
+    }
+
+    //PlayerId Tests
 
     @Test
     void testPlayerIdCanBeSetDirectly() {
@@ -151,12 +160,6 @@ public class PlayerCreationTest {
                 "playerId is public and should be settable directly");
     }
 
-    @Test
-    void testPlayerIdDefaultsToNull() {
-        player = new Player();
-        assertNull(player.playerId,
-                "playerId should default to null when not explicitly set");
-    }
 
     /*  NOT SURE HOW WE WANT TO DEAL WITH EMPTY OR WEIRD IDS YET, WILL COME BACK LATER
     @Test
