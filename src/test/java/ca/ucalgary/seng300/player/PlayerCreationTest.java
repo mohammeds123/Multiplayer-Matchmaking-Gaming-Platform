@@ -209,18 +209,34 @@ public class PlayerCreationTest {
         assertEquals(Rank.GOLD, player.getRanking());
     }
 
-    // ========== Edge Case Tests ==========
+    //Edge Case Tests
 
-
-    // Use this test case and adjust for edge cases.
     @Test
-    void testConstructorWithEmptyStringUsername() { // ALSO NOT SURE IF WE SHOULD BE ACCEPTING BLANK USERNAMES
-        Player emptyNamePlayer = new Player();
-        player.playerId = "1111";
-        player.setUsername("");
-        player.setEmail("e@e.com");
-        player.setRanking(Rank.SILVER);
-        assertEquals("", emptyNamePlayer.getUsername(),
-                "Constructor should accept an empty string username without error");
+    void testSetUsernameWithSpaces() { // going to change these to throw exceptions later
+        player.setUsername("test user name");
+        assertEquals("test user name", player.getUsername());
+    }
+
+    @Test
+    void testSetUsernameWithSpecialCharacters() { // going to change these to throw exceptions later
+        player.setUsername("user@#$%");
+        assertEquals("user@#$%", player.getUsername());
+    }
+
+    @Test
+    void testSetEmailWithLongValue() {
+        String longEmail = "a".repeat(100) + "@example.com";
+        player.setEmail(longEmail);
+        assertEquals(longEmail, player.getEmail());
+    }
+
+    @Test
+    void testTwoPlayersAreIndependent() {
+        Player p2 = new Player();
+        p2.setUsername("otherUser");
+        p2.setEmail("other@example.com");
+
+        assertEquals("testUser", player.getUsername());
+        assertEquals("otherUser", p2.getUsername());
     }
 }
