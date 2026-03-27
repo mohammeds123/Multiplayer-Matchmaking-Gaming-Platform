@@ -4,6 +4,7 @@ import ca.ucalgary.seng300.Player;
 import ca.ucalgary.seng300.Rank;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PlayerLoginLogoutTests {
 
@@ -12,16 +13,52 @@ public class PlayerLoginLogoutTests {
     @BeforeEach
     void setUp() {
         player = new Player();
+        player.playerId = "1111";
+        player.setUsername("testUser");
+        player.setEmail("test@example.com");
+        player.setPassword("Pass123");
+        player.setRanking(Rank.BRONZE);
+    }
+
+    //Login Tests
+
+    @Test
+    void testPlayerStartsLoggedOut() {
+        Player p = new Player();
+        assertFalse(p.isLoggedIn());
     }
 
     @Test
-    void playerLoginBasicTest(){
-        // not sure how login logout functions are going to work yet.
+    void testLoginSetsLoggedIn() {
+        player.login();
+        assertTrue(player.isLoggedIn());
     }
 
     @Test
-    void playerLogoutBasicTest(){
-        // not sure how login logout functions are going to work yet.
+    void testLoginTwiceStaysLoggedIn() {
+        player.login();
+        player.login();
+        assertTrue(player.isLoggedIn());
     }
+
+    /*          Not sure if we need these but could be a good same measure
+    @Test
+    void testLoginDoesNotAffectUsername() {
+        player.login();
+        assertEquals("testUser", player.getUsername());
+    }
+
+    @Test
+    void testLoginDoesNotAffectEmail() {
+        player.login();
+        assertEquals("test@example.com", player.getEmail());
+    }
+
+    @Test
+    void testLoginDoesNotAffectRanking() {
+        player.login();
+        assertEquals(Rank.BRONZE, player.getRanking());
+    }
+     */
 
 }
