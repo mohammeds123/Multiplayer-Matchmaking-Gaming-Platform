@@ -61,4 +61,45 @@ public class PlayerLoginLogoutTests {
     }
      */
 
+    //Logout Tests
+
+    @Test
+    void testLogoutSetsLoggedOut() {
+        player.login();
+        player.logout();
+        assertFalse(player.isLoggedIn());
+    }
+
+    @Test
+    void testLogoutWithoutLoginStaysLoggedOut() {
+        player.logout();
+        assertFalse(player.isLoggedIn());
+    }
+
+    @Test
+    void testLogoutTwiceStaysLoggedOut() {
+        player.login();
+        player.logout();
+        player.logout();
+        assertFalse(player.isLoggedIn());
+    }
+
+    //Login/Logout Cycle Tests
+
+    @Test
+    void testLoginLogoutCycle() {
+        player.login();
+        assertTrue(player.isLoggedIn());
+        player.logout();
+        assertFalse(player.isLoggedIn());
+    }
+
+    @Test
+    void testLoginAfterLogout() {
+        player.login();
+        player.logout();
+        player.login();
+        assertTrue(player.isLoggedIn());
+    }
+
 }
