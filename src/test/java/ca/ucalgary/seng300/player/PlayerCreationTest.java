@@ -178,6 +178,37 @@ public class PlayerCreationTest {
                 "playerId should reflect the most recently assigned value");
     }
 
+    //Player Rank Assignment Tests
+
+    @Test
+    void testPlayerCanHoldEveryRank() {
+        Player player = new Player();
+        for (Rank rank : Rank.values()) {
+            player.setRanking(rank);
+            assertEquals(rank, player.getRanking());
+        }
+    }
+
+    @Test
+    void testPlayerRankCanBePromoted() {
+        Player player = new Player();
+        player.setRanking(Rank.BRONZE);
+        assertEquals(Rank.BRONZE, player.getRanking());
+
+        player.setRanking(Rank.SILVER);
+        assertEquals(Rank.SILVER, player.getRanking());
+    }
+
+    @Test
+    void testPlayerRankCanBeDemoted() {
+        Player player = new Player();
+        player.setRanking(Rank.DIAMOND);
+        assertEquals(Rank.DIAMOND, player.getRanking());
+
+        player.setRanking(Rank.GOLD);
+        assertEquals(Rank.GOLD, player.getRanking());
+    }
+
     // ========== Edge Case Tests ==========
 
 
