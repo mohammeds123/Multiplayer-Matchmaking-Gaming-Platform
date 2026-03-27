@@ -102,4 +102,28 @@ public class PlayerLoginLogoutTests {
         assertTrue(player.isLoggedIn());
     }
 
+    //Login State With Updates Tests because just in case
+
+    @Test
+    void testCanUpdateUsernameWhileLoggedIn() {
+        player.login();
+        player.updateUsername("testUser", "newUser");
+        assertEquals("newUser", player.getUsername());
+        assertTrue(player.isLoggedIn());
+    }
+
+    @Test
+    void testCanUpdateEmailWhileLoggedIn() {
+        player.login();
+        player.updateEmail("testUser", "new@example.com");
+        assertEquals("new@example.com", player.getEmail());
+    }
+
+    @Test
+    void testCanUpdatePasswordWhileLoggedIn() {
+        player.login();
+        player.updatePassword("testUser", "NewPass");
+        assertEquals("NewPass", player.getPassword());
+    }
+
 }
