@@ -23,7 +23,6 @@ public class GetTopPlayersByRankTest {
     @Test
     void getTopPlayersByRankTest(){
 
-
         // arrange
         String randomGameType = "randomGametype";
 

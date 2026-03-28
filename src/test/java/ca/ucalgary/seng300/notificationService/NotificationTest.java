@@ -13,4 +13,8 @@ public class NotificationTest {
         // not sure how notification service functions are going to work yet.
     }
 
+    @Test
+    void turnOffNotificationTest(){
+        // not sure how notification service functions are going to work yet.
+    }
 }
