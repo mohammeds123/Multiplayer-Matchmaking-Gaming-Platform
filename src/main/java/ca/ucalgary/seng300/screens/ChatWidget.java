@@ -30,6 +30,14 @@ public class ChatWidget extends StackPane {
         chatPopup.setVisible(false); // hidden initially
 
         getChildren().addAll(chatPopup, chatButton); // add to stack
+
+        // Position chat button bottom right
+        StackPane.setAlignment(chatButton, Pos.BOTTOM_RIGHT);
+        StackPane.setMargin(chatButton, new Insets(20));
+
+        // Position popup above it
+        StackPane.setAlignment(chatPopup, Pos.BOTTOM_RIGHT);
+        StackPane.setMargin(chatPopup, new Insets(20));
     }
 
     private Button createChatButton() {
