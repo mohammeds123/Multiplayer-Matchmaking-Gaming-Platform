@@ -1,0 +1,43 @@
+package ca.ucalgary.seng300.screens;
+
+// Core JavaFX UI stuff
+import javafx.application.Platform;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+
+// time handling
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
+// Main chat widget class
+public class ChatWidget extends StackPane {
+
+    private VBox chatPopup; // popup container
+    private VBox messagesBox; // message list
+    private boolean isOpen = false; // open state
+
+    // used to format timestamps like 4:17 PM
+    private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
+
+    public ChatWidget() {
+
+        setPickOnBounds(false); // clicks pass through empty space
+
+        Button chatButton = createChatButton(); // floating button
+        chatPopup = createChatPopup(); // popup UI
+        chatPopup.setVisible(false); // hidden initially
+
+        getChildren().addAll(chatPopup, chatButton); // add to stack
+    }
+
+    private Button createChatButton() {
+        return new Button("Chat");
+    }
+
+    private VBox createChatPopup() {
+        return new VBox();
+    }
+
+}
