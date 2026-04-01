@@ -70,7 +70,31 @@ public class ChatWidget extends StackPane {
     }
 
     private VBox createChatPopup() {
-        return new VBox();
+        VBox container = new VBox(); // main container
+
+        // responsive size (roughly 40% height)
+        container.prefWidthProperty().bind(widthProperty().multiply(0.35));
+        container.prefHeightProperty().bind(heightProperty().multiply(0.4));
+
+        container.setMaxWidth(400); // cap width
+
+        container.setStyle(
+                "-fx-background-color: linear-gradient(#0f172b,#1d293d);" +
+                        "-fx-background-radius: 12;"
+        );
+
+        Label title = new Label("Match Chat");
+        title.setStyle("-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;");
+
+        HBox header = new HBox(title);
+        header.setPadding(new Insets(12));
+        header.setStyle("-fx-background-color: rgba(0,0,0,0.25);");
+        header.setAlignment(Pos.CENTER_LEFT);
+
+        messagesBox = new VBox(10); // vertical spacing
+        messagesBox.setPadding(new Insets(10));
+
+        return container;
     }
 
     private void addOpponentMessage(String username, String text) {
