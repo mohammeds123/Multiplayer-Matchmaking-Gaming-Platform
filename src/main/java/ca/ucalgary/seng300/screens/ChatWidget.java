@@ -83,6 +83,7 @@ public class ChatWidget extends StackPane {
                         "-fx-background-radius: 12;"
         );
 
+        //title
         Label title = new Label("Match Chat");
         title.setStyle("-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;");
 
@@ -94,7 +95,43 @@ public class ChatWidget extends StackPane {
         messagesBox = new VBox(10); // vertical spacing
         messagesBox.setPadding(new Insets(10));
 
+        ScrollPane scroll = new ScrollPane(messagesBox);
+        scroll.setFitToWidth(true);
+        scroll.setStyle("-fx-background: transparent; -fx-background-color: transparent;");
+        scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+
+        VBox.setVgrow(scroll, Priority.ALWAYS);
+
+        TextField input = new TextField();
+        input.setPromptText("Type a message...");
+        input.setStyle(
+                "-fx-background-color: #020b1c;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-prompt-text-fill: #90a1b9;" +
+                        "-fx-font-size: 14px;"
+        );
+
+        Button send = new Button("➤");
+        send.setStyle(
+                "-fx-background-color: #00c8ff;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-cursor: hand;"
+        );
+
+        // send message on click OR enter
+        send.setOnAction(e -> sendMessage(input));
+        input.setOnAction(e -> sendMessage(input));
+
+        HBox inputBox = new HBox(8, input, send);
+        inputBox.setPadding(new Insets(10));
+        HBox.setHgrow(input, Priority.ALWAYS);
+
+        container.getChildren().addAll(header, scroll, inputBox);
+
         return container;
+    }
+
+    private void sendMessage(TextField input) {
     }
 
     private void addOpponentMessage(String username, String text) {
