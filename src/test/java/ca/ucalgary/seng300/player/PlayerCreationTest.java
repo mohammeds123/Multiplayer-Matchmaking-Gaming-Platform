@@ -23,6 +23,7 @@ public class PlayerCreationTest {
         player.playerId = "1111";
         player.setUsername("testUser");
         player.setEmail("test@example.com");
+        player.setPassword("Welcome123");
         player.setRanking(Rank.BRONZE);
     }
 
