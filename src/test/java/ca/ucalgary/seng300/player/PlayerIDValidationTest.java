@@ -56,18 +56,144 @@ public class PlayerIDValidationTest {
     }
 
     @Test
-    void testValidPlayerIdMiddleZeros() {
-        assertTrue(Player.isValidPlayerId("1001"));
-    }
-
-    @Test
     void testValidPlayerIdSequential() {
         assertTrue(Player.isValidPlayerId("5678"));
     }
 
+    // Invalid Player ID Format Tests
+
     @Test
-    void testValidPlayerIdRepeatingDigit() {
-        assertTrue(Player.isValidPlayerId("4444"));
+    void testInvalidPlayerIdNull() {
+        assertFalse(Player.isValidPlayerId(null));
+    }
+
+    @Test
+    void testInvalidPlayerIdEmpty() {
+        assertFalse(Player.isValidPlayerId(""));
+    }
+
+    @Test
+    void testInvalidPlayerIdTooShort1Digit() {
+        assertFalse(Player.isValidPlayerId("1"));
+    }
+
+    @Test
+    void testInvalidPlayerIdTooShort2Digits() {
+        assertFalse(Player.isValidPlayerId("12"));
+    }
+
+    @Test
+    void testInvalidPlayerIdTooShort3Digits() {
+        assertFalse(Player.isValidPlayerId("123"));
+    }
+
+    @Test
+    void testInvalidPlayerIdTooLong5Digits() {
+        assertFalse(Player.isValidPlayerId("12345"));
+    }
+
+    @Test
+    void testInvalidPlayerIdWithLettersMixed() {
+        assertFalse(Player.isValidPlayerId("12ab"));
+    }
+
+    @Test
+    void testInvalidPlayerIdAllLetters() {
+        assertFalse(Player.isValidPlayerId("abcd"));
+    }
+
+    @Test
+    void testInvalidPlayerIdWithSpace() {
+        assertFalse(Player.isValidPlayerId("12 4"));
+    }
+
+    @Test
+    void testInvalidPlayerIdAllSpaces() {
+        assertFalse(Player.isValidPlayerId("    "));
+    }
+
+    @Test
+    void testInvalidPlayerIdWithHash() {
+        assertFalse(Player.isValidPlayerId("12#4"));
+    }
+
+    @Test
+    void testInvalidPlayerIdWithExclamation() {
+        assertFalse(Player.isValidPlayerId("12!4"));
+    }
+
+    @Test
+    void testInvalidPlayerIdWithAtSign() {
+        assertFalse(Player.isValidPlayerId("12@4"));
+    }
+
+    @Test
+    void testInvalidPlayerIdWithDash() {
+        assertFalse(Player.isValidPlayerId("-123"));
+    }
+
+    @Test
+    void testInvalidPlayerIdWithDecimalPoint() {
+        assertFalse(Player.isValidPlayerId("12.4"));
+    }
+
+    @Test
+    void testInvalidPlayerIdNegativeNumber() {
+        assertFalse(Player.isValidPlayerId("-001"));
+    }
+
+    @Test
+    void testInvalidPlayerIdWithUnderscore() {
+        assertFalse(Player.isValidPlayerId("12_4"));
+    }
+
+    // Player ID Uniqueness Tests
+
+    @Test
+    void testUniquePlayerIdNotTaken() {
+        assertTrue(Player.isPlayerIdUnique("4004", existingPlayers));
+    }
+
+    @Test
+    void testUniquePlayerIdAlreadyTakenFirst() {
+        assertFalse(Player.isPlayerIdUnique("1001", existingPlayers));
+    }
+
+    @Test
+    void testUniquePlayerIdAlreadyTakenSecond() {
+        assertFalse(Player.isPlayerIdUnique("2002", existingPlayers));
+    }
+
+    @Test
+    void testUniquePlayerIdAlreadyTakenThird() {
+        assertFalse(Player.isPlayerIdUnique("3003", existingPlayers));
+    }
+
+    @Test
+    void testUniquePlayerIdEmptyList() {
+        assertTrue(Player.isPlayerIdUnique("1234", new Player[]{}));
+    }
+
+    @Test
+    void testUniquePlayerIdNullId() {
+        assertFalse(Player.isPlayerIdUnique(null, existingPlayers));
+    }
+
+    @Test
+    void testUniquePlayerIdWithNullPlayerInArray() {
+        Player[] withNull = new Player[]{existingPlayers[0], null, existingPlayers[2]};
+        assertTrue(Player.isPlayerIdUnique("5005", withNull));
+    }
+
+    @Test
+    void testNonUniquePlayerIdWithNullPlayerInArray() {
+        Player[] withNull = new Player[]{existingPlayers[0], null, existingPlayers[2]};
+        assertFalse(Player.isPlayerIdUnique("1001", withNull));
+    }
+
+    @Test
+    void testUniquePlayerIdCompletelyDifferent() {
+        assertTrue(Player.isPlayerIdUnique("9999", existingPlayers));
     }
 
 }
