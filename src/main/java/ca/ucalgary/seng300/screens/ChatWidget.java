@@ -169,6 +169,34 @@ public class ChatWidget extends StackPane {
     }
 
     private void addOpponentMessage(String username, String text) {
-        return;
+
+        String time = LocalTime.now().format(timeFormatter);
+
+        Label name = new Label(username);
+        name.setStyle("-fx-text-fill: #00e676; -fx-font-size: 11px;");
+
+        Label msg = new Label(text);
+        msg.setWrapText(true);
+        msg.setMaxWidth(250);
+        msg.setStyle(
+                "-fx-background-color: #2c3e50;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-padding: 10;" +
+                        "-fx-background-radius: 12;" +
+                        "-fx-font-size: 14px;"
+        );
+
+        Label timeLabel = new Label(time);
+        timeLabel.setStyle("-fx-text-fill: #90a1b9; -fx-font-size: 10px;");
+
+        VBox messageBlock = new VBox(name, msg, timeLabel);
+        messageBlock.setSpacing(3);
+        messageBlock.setAlignment(Pos.CENTER_LEFT);
+
+        HBox container = new HBox(messageBlock);
+        container.setAlignment(Pos.CENTER_LEFT);
+        container.setPadding(new Insets(2, 50, 2, 5));
+
+        messagesBox.getChildren().add(container);
     }
 }
