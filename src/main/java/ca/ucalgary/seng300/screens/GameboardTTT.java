@@ -4,11 +4,13 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class GameboardTTT extends Application {
@@ -24,12 +26,14 @@ public class GameboardTTT extends Application {
     @Override
     public void start(Stage primaryStage){
         //Title
+        Font.loadFont(getClass().getResourceAsStream("/fonts/Inter.ttf"), 14);
+
         Label title = new Label("Tic-Tac-Toe");
-        title.setStyle("-fx-text-fill : white; -fx-font-size: 48px; -fx-font-weight: bold;");
+        title.setStyle("-fx-text-fill: white; -fx-font-size: 48px; -fx-font-weight: bold; -fx-font-family: 'Inter';");
 
         //Sub-Title
         Label subTitle = new Label("Your turn");
-        title.setStyle("-fx-text-fill : white; -fx-font-size: 48px; -fx-font-weight: bold;");
+        subTitle.setStyle("-fx-text-fill: white; -fx-font-size: 32px; -fx-font-family: 'Inter';");
 
         //Labels Vbox
         VBox titleBox = new VBox(title, subTitle);
@@ -41,14 +45,26 @@ public class GameboardTTT extends Application {
 
         //User Streaks - X and O
         VBox streakX = createPlayerCurrentStreakX(ROWS);
-        streakX.setAlignment(Pos.BOTTOM_LEFT);
+        streakX.setAlignment(Pos.BOTTOM_CENTER);
+        streakX.setPadding(new Insets(0, 20, 30, 20));
 
         VBox streakO = createPlayerCurrentStreakO(ROWS, CIRCLERADIUS);
-        streakO.setAlignment(Pos.BOTTOM_RIGHT);
+        streakO.setAlignment(Pos.BOTTOM_CENTER);
+        streakO.setPadding(new Insets(0, 20, 30, 20));
+
+        Button continueBtn = new Button("Continue");
+        continueBtn.setStyle(
+            "-fx-background-color: #6b7280; -fx-text-fill: white; -fx-font-size: 18px; -fx-font-family: 'Inter'; " +
+            "-fx-background-radius: 999; -fx-padding: 12 80 12 80; -fx-cursor: hand;"
+        );
+
+        VBox bottomBox = new VBox(continueBtn);
+        bottomBox.setAlignment(Pos.CENTER);
+        bottomBox.setPadding(new Insets(20, 0, 30, 0));
 
         //Main Layout
         BorderPane mainLayout = new BorderPane();
-        mainLayout.setStyle("-fx-background-color: linear-gradient(#00d3f3, #0088a3);");
+        mainLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #0f172b, #1d293d);");
         BorderPane.setMargin(titleBox, new Insets(30, 40, 40, 40));
 
         //Top
@@ -60,6 +76,8 @@ public class GameboardTTT extends Application {
         //Left & Right --> User Streaks
         mainLayout.setLeft(streakX);
         mainLayout.setRight(streakO);
+
+        mainLayout.setBottom(bottomBox);
 
         //Root & Scene
         StackPane root = new  StackPane(mainLayout);
@@ -83,7 +101,7 @@ public class GameboardTTT extends Application {
         gameBoard.setStyle("-fx-background-color: black; -fx-padding: 2;");
         gameBoard.setHgap(10);
         gameBoard.setVgap(10);
-        gameBoard.setStyle("-fx-background-color: transparent;");
+        gameBoard.setStyle("-fx-background-color: #6b7280; -fx-background-radius: 10;");
 
         for(int i = 0; i < ROWS; i++){
             //resizes dynamically the grid with the page.
@@ -111,14 +129,13 @@ public class GameboardTTT extends Application {
 
     private VBox createPlayerCurrentStreakO(int tiles, int radius){
         VBox streak = new VBox();
-        float space = 9.50f;
-        streak.setSpacing(space);
+        streak.setSpacing(20);
 
         for(int j = 0; j < tiles; j++){
             Circle circle = new Circle(radius);
             circle.setFill(Color.GREY);
             StackPane cell = new StackPane(circle);
-            cell.setPrefSize(space, space );
+            cell.setPrefSize(radius * 2, radius * 2);
             streak.getChildren().add(cell);
         }
         return streak;
@@ -126,8 +143,7 @@ public class GameboardTTT extends Application {
 
     private VBox createPlayerCurrentStreakX(int tiles){
         VBox streak = new VBox();
-        float space = 9.50f;
-        streak.setSpacing(space);
+        streak.setSpacing(20);
 
         for(int j = 0; j < tiles; j++){
             StackPane X = createX();
