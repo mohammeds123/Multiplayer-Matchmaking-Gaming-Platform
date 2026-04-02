@@ -198,3 +198,4 @@ public class ChatWidget extends StackPane {
         messagesBox.getChildren().add(container); // add to chat
     }
 }
+//
