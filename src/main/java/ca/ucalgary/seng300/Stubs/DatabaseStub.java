@@ -1,4 +1,6 @@
-package ca.ucalgary.seng300;
+package ca.ucalgary.seng300.Stubs;
+import ca.ucalgary.seng300.PlayerProfile;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,7 +26,7 @@ public class DatabaseStub {
             System.out.println("Result: " + gameType + " match ended in a draw!");
 
         } else  {
-            System.out.println("Result: " + winner.username + " defeated " + loser.username + "!");
+            System.out.println("Result: " + winner.getUsername() + " defeated " + loser.getUsername() + "!");
         }
 
     }

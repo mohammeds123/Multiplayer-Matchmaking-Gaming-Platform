@@ -1,25 +1,30 @@
 package ca.ucalgary.seng300;
 
-public class GameState {
-    public String gameType;
-    public GameStatus status;
-    public int activePlayerIndex;
-    public Object boardPayload;
 
-    public GameState(String gameType, GameStatus status, int activePlayerIndex, Object boardPayload) {
+public class GameState {
+
+    // Variables for the type of game, the status of it, the current player, and the board state
+    private String gameType;
+    private GameStatus gameStatus;
+    private int activePlayerIndex;
+    private Object boardPayLoad;
+
+    // GameState object
+    public GameState(String gameType, GameStatus gameStatus, int activePlayerIndex, Object boardPayLoad) {
         this.gameType = gameType;
-        this.status = status;
+        this.gameStatus = gameStatus;
         this.activePlayerIndex = activePlayerIndex;
-        this.boardPayload = boardPayload;
+        this.boardPayLoad = boardPayLoad;
     }
 
 
+    // Getters and setters
     public String getGameType() {
         return gameType;
     }
 
     public GameStatus getGameStatus() {
-        return status;
+        return gameStatus;
     }
 
     public int getActivePlayerIndex() {
@@ -27,15 +32,15 @@ public class GameState {
     }
 
     public Object getBoardPayLoad() {
-        return boardPayload;
+        return boardPayLoad;
     }
 
     public void setBoardPayLoad(Object boardPayLoad) {
-        this.boardPayload = boardPayLoad;
+        this.boardPayLoad = boardPayLoad;
     }
 
     public void setGameStatus(GameStatus gameStatus) {
-        this.status = gameStatus;
+        this.gameStatus = gameStatus;
     }
 
     public void setActivePlayerIndex(int activePlayerIndex) {
