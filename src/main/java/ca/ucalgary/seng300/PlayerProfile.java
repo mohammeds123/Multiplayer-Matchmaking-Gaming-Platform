@@ -45,9 +45,31 @@ public class PlayerProfile {
         return password;
     }
 
+    // TODO: throw exceptions when username is not valid for any reason
     public void setUsername(String newName) {
-        this.username = newName;
         // updates a user's username (should require a password)
+        boolean valid = true;
+        /*
+        not sure how to check for this yet but should
+        if (usernameTaken) {
+            valid = false;
+        }
+         */
+        if (newName.equals(this.username)) {
+            valid = false;
+        }
+        if (newName.length() < 3) {
+            valid = false;
+        }
+        if (newName.length() > 20) {
+            valid = false;
+        }
+
+        if (valid) {
+            this.username = newName;
+        } else {
+            // throw exception
+        }
     }
 
     public void setEmail(String newEmail) {
