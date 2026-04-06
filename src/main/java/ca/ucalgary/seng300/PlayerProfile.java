@@ -45,16 +45,20 @@ public class PlayerProfile {
         return password;
     }
 
+    private boolean isUsernameUnique() {
+        // PLACEHOLDER FOR NOW
+        return true;
+    }
+
     // TODO: throw exceptions when username is not valid for any reason
     public void setUsername(String newName) {
         // updates a user's username (should require a password)
         boolean valid = true;
-        /*
-        not sure how to check for this yet but should
-        if (usernameTaken) {
+
+
+        if (!this.isUsernameUnique()) {
             valid = false;
         }
-         */
         if (newName.equals(this.username)) {
             valid = false;
         }
