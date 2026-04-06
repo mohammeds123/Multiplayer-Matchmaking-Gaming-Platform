@@ -1,5 +1,4 @@
 package ca.ucalgary.seng300;
-import java.util.List;
 
 /*
 class which can be used to reference data from the database relating to players and their stats
@@ -11,6 +10,8 @@ public class PlayerProfile {
         this.playerId = playerId;
         this.username = username;
     }
+
+    private PlayerProfile[] playersList;
 
     private String playerId;
     // used to refer to a player in the database
@@ -46,15 +47,21 @@ public class PlayerProfile {
         return password;
     }
 
-    private boolean isUsernameUnique(String Name) {
-        // PLACEHOLDER FOR NOW
-        return true;
+    private boolean isUsernameUnique(String Name, PlayerProfile[] activePlayers) {
+        boolean unique = true;
+        for (int i = 0; i < activePlayers.length; i++) {
+            if (Name.equals(activePlayers[i].username)) {
+                unique = false;
+            }
+        }
+
+        return unique;
     }
     private boolean isValidUsername(String Name) {
         boolean valid = true;
         char[] disallowedChars = {' ', '@', '#', '$', '%','-', '.'};
 
-        if (!this.isUsernameUnique(Name)) {
+        if (!this.isUsernameUnique(Name, playersList)) {
             valid = false;
         }
         if (Name.length() < 3) {
