@@ -57,6 +57,7 @@ public class GameboardC4 extends Application{
 
         //BorderPane - multi-dimensional VBox
         BorderPane mainLayout = new BorderPane();
+        mainLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #0f172b, #1d293d);");
         mainLayout.setTop(titleBox);
         BorderPane.setAlignment(titleBox, Pos.CENTER);
 
@@ -81,7 +82,7 @@ public class GameboardC4 extends Application{
         primaryStage.show();
 
         //Gameboard Border
-        grid.setBackground(new Background(new BackgroundFill(Color.BLUE, new CornerRadii(15), Insets.EMPTY)));
+        grid.setBackground(new Background(new BackgroundFill(Color.web("#6b7280"), new CornerRadii(15), Insets.EMPTY)));
         grid.setPadding(new Insets(CELLSPACING));
         grid.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
 
@@ -109,7 +110,7 @@ public class GameboardC4 extends Application{
                 Circle circle = new Circle(rad);
                 circle.setFill(Color.GHOSTWHITE); //Grey because we are going to make it empty by default
                 StackPane cell = new StackPane(circle);
-                cell.setPrefSize(spacing, spacing);
+                cell.setPrefSize(rad * 2, rad * 2);
 
                 row.getChildren().add(cell); //add the cells to HBox row
 
@@ -135,7 +136,7 @@ public class GameboardC4 extends Application{
             Circle circle = new Circle(radius);
             circle.setFill(Color.GREY);
             StackPane cell = new StackPane(circle);
-            cell.setPrefSize(space, space );
+            cell.setPrefSize(radius * 2, radius * 2);
             streak.getChildren().add(cell);
         }
         return streak;
@@ -143,7 +144,7 @@ public class GameboardC4 extends Application{
 
 
 
-    static void main(String[] args){
+    public static void main(String[] args){
         launch(args);
     }
 
