@@ -94,7 +94,7 @@ public class PlayerProfile {
         if (newPassword.equals(this.password)) {
             valid = false;
         }
-        if (!isValidPassword(newPassword) {
+        if (!isValidPassword(newPassword)) {
             valid = false;
         }
 
@@ -114,6 +114,7 @@ public class PlayerProfile {
         }
         return unique;
     }
+    
     private boolean isValidUsername(String Name) {
         boolean valid = true;
         char[] disallowedChars = {' ', '@', '#', '$', '%','-', '.'};
@@ -139,6 +140,8 @@ public class PlayerProfile {
                 }
             }
         }
+
+        return valid;
     }
 
     private boolean isValidPassword(String Password) {
