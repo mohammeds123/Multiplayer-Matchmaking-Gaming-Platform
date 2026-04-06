@@ -62,7 +62,8 @@ public class GameboardTTT extends Application {
         mainLayout.setRight(streakO);
 
         //Root & Scene
-        StackPane root = new  StackPane(mainLayout);
+        ChatWidget chat = new ChatWidget();
+        StackPane root = new StackPane(mainLayout, chat);
         Scene scene = new Scene(root);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Tic-Tac-Toe");

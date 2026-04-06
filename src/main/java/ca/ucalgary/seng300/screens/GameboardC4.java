@@ -76,7 +76,8 @@ public class GameboardC4 extends Application{
         mainLayout.setPadding(new Insets(20));
 
         //Stackpane Root for centering and resizing
-        StackPane root = new StackPane(mainLayout);
+        ChatWidget chat = new ChatWidget();
+        StackPane root = new StackPane(mainLayout, chat);
         root.setAlignment(Pos.CENTER);
         Scene scene = new Scene(root, 800, 800);
         primaryStage.setScene(scene);
