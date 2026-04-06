@@ -1,6 +1,8 @@
 package ca.ucalgary.seng300.screens;
 
 import javafx.application.Application;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -13,23 +15,10 @@ import javafx.stage.Stage;
 
 public class GameboardC4 extends Application{
 
-    //Circle Primitatives
     private int ROWS = 6;
     private int COLS = 7;
-    private int CELLSPACING = 75;
-    private int CIRCLERADIUS = 60;
-
-    //Grid
-    private StackPane[][] cells = new StackPane[ROWS][COLS];
-
-    //Distances
-    private int diameter = CIRCLERADIUS * 2;
-    private int length = (diameter * COLS) + CELLSPACING;
-    private int width = (diameter * ROWS) + CELLSPACING;
-
-    //Logic
-    private int CAPACITY = ROWS * COLS;
     private int CONSECUTIVE = 4;
+    private StackPane[][] cells = new StackPane[ROWS][COLS];
 
     @Override
     public void start(Stage primaryStage){
@@ -41,38 +30,59 @@ public class GameboardC4 extends Application{
         Label subTitle = new Label("Your turn");
         subTitle.setStyle("-fx-text-fill: white; -fx-font-size: 32px;");
 
-        //Vbox for label
+        //VBox for labels
         VBox titleBox = new VBox(title, subTitle);
         titleBox.setAlignment(Pos.CENTER);
         titleBox.setSpacing(5);
 
-        //Create the gameboard grid of circle tiles
-        VBox grid = createGrid(ROWS, COLS, CELLSPACING, CIRCLERADIUS, cells, length, width);
+        //Continue Button
+        Button continueBtn = new Button("Continue");
+        continueBtn.setStyle(
+            "-fx-background-color: #6b7280; -fx-text-fill: white; -fx-font-size: 18px; " +
+            "-fx-background-radius: 999; -fx-padding: 12 80 12 80; -fx-cursor: hand;"
+        );
+        VBox bottomBox = new VBox(continueBtn);
+        bottomBox.setAlignment(Pos.CENTER);
+        bottomBox.setPadding(new Insets(20, 0, 30, 0));
 
-        //Create both user's consecutive streak they need to win for visual clarity
-        VBox streakUserLeft = createPlayerCurrentTiles(CONSECUTIVE, CIRCLERADIUS);
+        // Dynamic cell radius: fits the grid within ~55% of whichever dimension is smaller
+        DoubleBinding cellRad = new DoubleBinding() {
+            { super.bind(primaryStage.widthProperty(), primaryStage.heightProperty()); }
+            @Override
+            protected double computeValue() {
+                double byWidth  = primaryStage.getWidth()  * 0.55 / COLS / 2;
+                double byHeight = primaryStage.getHeight() * 0.55 / ROWS / 2;
+                return Math.min(byWidth, byHeight);
+            }
+        };
+
+        //Create the gameboard grid
+        VBox grid = createGrid(ROWS, COLS, cells, cellRad);
+
+        //Create both user streak panels
+        VBox streakUserLeft = createPlayerCurrentTiles(CONSECUTIVE, cellRad);
         streakUserLeft.setAlignment(Pos.BOTTOM_LEFT);
-        VBox streakUserRight = createPlayerCurrentTiles(CONSECUTIVE, CIRCLERADIUS);
+        VBox streakUserRight = createPlayerCurrentTiles(CONSECUTIVE, cellRad);
         streakUserRight.setAlignment(Pos.BOTTOM_RIGHT);
 
-        //BorderPane - multi-dimensional VBox
+        //BorderPane
         BorderPane mainLayout = new BorderPane();
         mainLayout.setStyle("-fx-background-color: linear-gradient(to bottom, #0f172b, #1d293d);");
         mainLayout.setTop(titleBox);
         BorderPane.setAlignment(titleBox, Pos.CENTER);
+        BorderPane.setMargin(titleBox, new Insets(30, 40, 40, 40));
 
-        //Add Left and Right User Streaks
         mainLayout.setLeft(streakUserLeft);
-        BorderPane.setAlignment(streakUserLeft,  Pos.BOTTOM_RIGHT);
+        BorderPane.setAlignment(streakUserLeft, Pos.BOTTOM_RIGHT);
 
         mainLayout.setRight(streakUserRight);
-        BorderPane.setAlignment(streakUserRight,  Pos.BOTTOM_CENTER);
+        BorderPane.setAlignment(streakUserRight, Pos.BOTTOM_CENTER);
 
-        //Place the grid in the main middle
         mainLayout.setCenter(grid);
+        mainLayout.setBottom(bottomBox);
         mainLayout.setPadding(new Insets(20));
 
-        //Stackpane Root for centering and resizing
+        //Root
         StackPane root = new StackPane(mainLayout);
         root.setAlignment(Pos.CENTER);
         Scene scene = new Scene(root, 800, 800);
@@ -81,71 +91,63 @@ public class GameboardC4 extends Application{
         primaryStage.resizableProperty().setValue(true);
         primaryStage.show();
 
-        //Gameboard Border
+        //Gameboard border — padding scales with cell size
         grid.setBackground(new Background(new BackgroundFill(Color.web("#6b7280"), new CornerRadii(15), Insets.EMPTY)));
-        grid.setPadding(new Insets(CELLSPACING));
+        grid.paddingProperty().bind(Bindings.createObjectBinding(
+            () -> new Insets(cellRad.get() * 0.5), cellRad
+        ));
         grid.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
 
-
-        //DYNAMIC RESIZING
-        primaryStage.widthProperty().addListener((o,old,newW) -> root.requestLayout());
-        primaryStage.heightProperty().addListener((o,old,newH) -> root.requestLayout());
-
+        //Dynamic resizing
+        primaryStage.widthProperty().addListener((o, old, newW) -> root.requestLayout());
+        primaryStage.heightProperty().addListener((o, old, newH) -> root.requestLayout());
     }
 
-    private VBox createGrid(int rows, int cols, int spacing, int rad, StackPane[][] grid, int length, int width){
-        //Create an outer vbox to stack the rows vertically
-
+    private VBox createGrid(int rows, int cols, StackPane[][] grid, DoubleBinding cellRad){
         VBox outer = new VBox();
-        float space = 9.50f;
         outer.setAlignment(Pos.CENTER);
-        outer.setSpacing(space);
+        outer.spacingProperty().bind(cellRad.multiply(0.1));
 
-
-        //For loop that iterates through the rows, creates an HBox for rows, then nested for loop to create a circle in a stackpane for it.
         for(int i = 0; i < rows; i++){
-            HBox row = new HBox(12);
+            HBox row = new HBox();
             row.setAlignment(Pos.CENTER);
+            row.spacingProperty().bind(cellRad.multiply(0.1));
             for(int j = 0; j < cols; j++){
-                Circle circle = new Circle(rad);
-                circle.setFill(Color.GHOSTWHITE); //Grey because we are going to make it empty by default
+                Circle circle = new Circle();
+                circle.radiusProperty().bind(cellRad);
+                circle.setFill(Color.GHOSTWHITE);
                 StackPane cell = new StackPane(circle);
-                cell.setPrefSize(rad * 2, rad * 2);
+                cell.prefWidthProperty().bind(cellRad.multiply(2));
+                cell.prefHeightProperty().bind(cellRad.multiply(2));
 
-                row.getChildren().add(cell); //add the cells to HBox row
-
-                grid[i][j] = cell; // Map our visual grid numerically in this 2D StackPane
+                row.getChildren().add(cell);
+                grid[i][j] = cell;
             }
-            outer.getChildren().add(row); //add cells to outer
+            outer.getChildren().add(row);
         }
-
-
         return outer;
     }
 
     /**
-     * This displays the current consecutive tiles streak the player has ( x in a row), default at 0 tiles filled.
-     * @return a VBox to display with root in the BorderPane
+     * Displays the consecutive tiles streak the player needs to win.
      */
-    private VBox createPlayerCurrentTiles(int tiles, int radius){
+    private VBox createPlayerCurrentTiles(int tiles, DoubleBinding cellRad){
         VBox streak = new VBox();
-        float space =  9.50f;
-        streak.setSpacing(space);
+        streak.spacingProperty().bind(cellRad.multiply(0.1));
 
         for(int j = 0; j < tiles; j++){
-            Circle circle = new Circle(radius);
+            Circle circle = new Circle();
+            circle.radiusProperty().bind(cellRad);
             circle.setFill(Color.GREY);
             StackPane cell = new StackPane(circle);
-            cell.setPrefSize(radius * 2, radius * 2);
+            cell.prefWidthProperty().bind(cellRad.multiply(2));
+            cell.prefHeightProperty().bind(cellRad.multiply(2));
             streak.getChildren().add(cell);
         }
         return streak;
     }
 
-
-
     public static void main(String[] args){
         launch(args);
     }
-
 }
