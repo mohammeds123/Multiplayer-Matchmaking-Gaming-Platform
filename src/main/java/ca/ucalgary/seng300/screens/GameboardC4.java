@@ -35,11 +35,11 @@ public class GameboardC4 extends Application{
     public void start(Stage primaryStage){
         //Title Label
         Label title = new Label("Connect 4");
-        title.setStyle("-fx-text-fill : black; -fx-font-size: 48px; -fx-font-weight: bold;");
+        title.setStyle("-fx-text-fill: white; -fx-font-size: 48px; -fx-font-weight: bold;");
 
         //Subtitle Label
         Label subTitle = new Label("Your turn");
-        subTitle.setStyle("-fx-text-fill : black; -fx-font-size: 32px;");
+        subTitle.setStyle("-fx-text-fill: white; -fx-font-size: 32px;");
 
         //Vbox for label
         VBox titleBox = new VBox(title, subTitle);
