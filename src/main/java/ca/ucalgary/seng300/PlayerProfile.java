@@ -4,6 +4,9 @@ package ca.ucalgary.seng300;
 class which can be used to reference data from the database relating to players and their stats
  */
 
+import static java.lang.Character.isLetter;
+import static java.lang.Character.isLetterOrDigit;
+
 public class PlayerProfile {
 
     public PlayerProfile(String playerId, String username) {
@@ -68,8 +71,20 @@ public class PlayerProfile {
     }
 
     public void setEmail(String newEmail) {
-        // updates a user's email address
-        this.email = newEmail;
+        boolean valid = true;
+
+        if (newEmail.equals(this.email)) {
+            valid = false;
+        }
+        if (!isValidEmail(newEmail)) {
+            valid = false;
+        }
+
+        if (valid) {
+            this.email = newEmail;
+        } else {
+            // throw exception
+        }
     }
 
     public void setPassword(String newPassword) {
@@ -140,7 +155,95 @@ public class PlayerProfile {
                 valid = false;
             }
         }
-        
+
+        return valid;
+    }
+
+    private boolean isValidEmail(String Email) {
+        boolean valid = true;
+        int at_count = 0;
+        int at_index = 0;
+        int dot_count = 0;
+        int dot_index = 0;
+        char[] emailArray = Email.toCharArray();
+        String emailStart = "";
+        String emailMiddle = "";
+        String emailEnd = "";
+
+        // checks if email is empty string
+        if (Email.isEmpty()) {
+            valid = false;
+        }
+
+        // checks if there is exactly one '@' and keeps track of where it is
+        if (valid) {
+            for (int i = 0; i < Email.length(); i++) {
+                if (emailArray[i] == '@') {
+                    at_count++;
+                    at_index = i;
+                }
+            }
+            if (at_count != 1) {
+                valid = false;
+            }
+        }
+
+        // checks if there is exactly one '.' after the '@' and keeps track of where it is
+        if (valid) {
+            for (int i = at_index + 1; i < Email.length(); i++) {
+                if (emailArray[i] == '.') {
+                    dot_count++;
+                    dot_index = i;
+                }
+            }
+            if (dot_count != 1) {
+                valid = false;
+            }
+        }
+
+        // constructs parts based on the format emailStart@emailMiddle.emailEnd
+        if (valid) {
+            emailStart = Email.substring(0, at_index);
+            emailMiddle = Email.substring(at_index + 1, dot_index);
+            emailEnd = Email.substring(dot_index + 1);
+        }
+
+        // checks that emailStart is not empty and only contains valid characters
+        if (valid) {
+            if (emailStart.isEmpty()) {
+                valid = false;
+            }
+            for (char character : emailStart.toCharArray()) {
+                if (!isLetterOrDigit(character)) {
+                    valid = false;
+                }
+            }
+        }
+
+        // checks that emailMiddle is not empty and only contains valid characters
+        if (valid) {
+            if (emailMiddle.isEmpty()) {
+                valid = false;
+            }
+            for (char character : emailMiddle.toCharArray()) {
+                if (!isLetter(character)) {
+                    valid = false;
+                }
+            }
+        }
+
+        // checks that emailEnd is not empty and only contains valid characters
+        if (valid) {
+            if (emailEnd.isEmpty()) {
+                valid = false;
+            }
+            for (char character : emailEnd.toCharArray()) {
+                if (!isLetter(character)) {
+                    valid = false;
+                }
+            }
+        }
+
         return valid;
     }
 }
