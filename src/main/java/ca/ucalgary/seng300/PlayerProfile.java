@@ -1,4 +1,5 @@
 package ca.ucalgary.seng300;
+import java.util.List;
 
 /*
 class which can be used to reference data from the database relating to players and their stats
@@ -51,6 +52,7 @@ public class PlayerProfile {
     }
     private boolean isValidUsername(String Name) {
         boolean valid = true;
+        char[] disallowedChars = {' ', '@', '#', '$', '%','-', '.'};
 
         if (!this.isUsernameUnique(Name)) {
             valid = false;
@@ -64,6 +66,13 @@ public class PlayerProfile {
         for (int i = 0; i < Name.length(); i++) {
             if (Name.charAt(i) == ' ') {
                 valid = false;
+            }
+        }
+        for (char name_character : Name.toCharArray()) {
+            for (char disallowed_character : disallowedChars) {
+                if (name_character == disallowed_character) {
+                    valid = false;
+                }
             }
         }
     }
