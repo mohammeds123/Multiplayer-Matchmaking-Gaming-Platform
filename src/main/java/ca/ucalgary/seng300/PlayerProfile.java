@@ -47,42 +47,6 @@ public class PlayerProfile {
         return password;
     }
 
-    private boolean isUsernameUnique(String Name, PlayerProfile[] activePlayers) {
-        boolean unique = true;
-        for (int i = 0; i < activePlayers.length; i++) {
-            if (Name.equals(activePlayers[i].username)) {
-                unique = false;
-            }
-        }
-
-        return unique;
-    }
-    private boolean isValidUsername(String Name) {
-        boolean valid = true;
-        char[] disallowedChars = {' ', '@', '#', '$', '%','-', '.'};
-
-        if (!this.isUsernameUnique(Name, playersList)) {
-            valid = false;
-        }
-        if (Name.length() < 3) {
-            valid = false;
-        }
-        if (Name.length() > 20) {
-            valid = false;
-        }
-        for (int i = 0; i < Name.length(); i++) {
-            if (Name.charAt(i) == ' ') {
-                valid = false;
-            }
-        }
-        for (char name_character : Name.toCharArray()) {
-            for (char disallowed_character : disallowedChars) {
-                if (name_character == disallowed_character) {
-                    valid = false;
-                }
-            }
-        }
-    }
 
     // TODO: throw exceptions when username is not valid for any reason
     public void setUsername(String newName) {
@@ -111,5 +75,41 @@ public class PlayerProfile {
     public void setPassword(String newPassword) {
         // updates a user's password
         this.password = newPassword;
+    }
+
+    private boolean isUsernameUnique(String Name, PlayerProfile[] activePlayers) {
+        boolean unique = true;
+        for (int i = 0; i < activePlayers.length; i++) {
+            if (Name.equals(activePlayers[i].username)) {
+                unique = false;
+            }
+        }
+        return unique;
+    }
+    private boolean isValidUsername(String Name) {
+        boolean valid = true;
+        char[] disallowedChars = {' ', '@', '#', '$', '%','-', '.'};
+
+        if (!this.isUsernameUnique(Name, playersList)) {
+            valid = false;
+        }
+        if (Name.length() < 3) {
+            valid = false;
+        }
+        if (Name.length() > 20) {
+            valid = false;
+        }
+        for (int i = 0; i < Name.length(); i++) {
+            if (Name.charAt(i) == ' ') {
+                valid = false;
+            }
+        }
+        for (char name_character : Name.toCharArray()) {
+            for (char disallowed_character : disallowedChars) {
+                if (name_character == disallowed_character) {
+                    valid = false;
+                }
+            }
+        }
     }
 }
