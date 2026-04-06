@@ -74,7 +74,20 @@ public class PlayerProfile {
 
     public void setPassword(String newPassword) {
         // updates a user's password
-        this.password = newPassword;
+        boolean valid = true;
+
+        if (newPassword.equals(this.password)) {
+            valid = false;
+        }
+        if (!isValidPassword(newPassword) {
+            valid = false;
+        }
+
+        if (valid) {
+            this.password = newPassword;
+        } else {
+            // exception
+        }
     }
 
     private boolean isUsernameUnique(String Name, PlayerProfile[] activePlayers) {
@@ -111,5 +124,23 @@ public class PlayerProfile {
                 }
             }
         }
+    }
+
+    private boolean isValidPassword(String Password) {
+        boolean valid = true;
+
+        if (Password.length() < 3) {
+            valid = false;
+        }
+        if (password.length() > 25) {
+            valid = false;
+        }
+        for (char character : Password.toCharArray()) {
+            if (character == ' ') {
+                valid = false;
+            }
+        }
+        
+        return valid;
     }
 }
