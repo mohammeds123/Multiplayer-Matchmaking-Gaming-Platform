@@ -45,9 +45,27 @@ public class PlayerProfile {
         return password;
     }
 
-    private boolean isUsernameUnique() {
+    private boolean isUsernameUnique(String Name) {
         // PLACEHOLDER FOR NOW
         return true;
+    }
+    private boolean isValidUsername(String Name) {
+        boolean valid = true;
+
+        if (!this.isUsernameUnique(Name)) {
+            valid = false;
+        }
+        if (Name.length() < 3) {
+            valid = false;
+        }
+        if (Name.length() > 20) {
+            valid = false;
+        }
+        for (int i = 0; i < Name.length(); i++) {
+            if (Name.charAt(i) == ' ') {
+                valid = false;
+            }
+        }
     }
 
     // TODO: throw exceptions when username is not valid for any reason
@@ -55,17 +73,10 @@ public class PlayerProfile {
         // updates a user's username (should require a password)
         boolean valid = true;
 
-
-        if (!this.isUsernameUnique()) {
-            valid = false;
-        }
         if (newName.equals(this.username)) {
             valid = false;
         }
-        if (newName.length() < 3) {
-            valid = false;
-        }
-        if (newName.length() > 20) {
+        if (!isValidUsername(newName)) {
             valid = false;
         }
 
