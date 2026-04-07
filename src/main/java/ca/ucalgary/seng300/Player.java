@@ -56,15 +56,6 @@ public class Player {
 
     // ── Update Methods ──
 
-    /**
-     * Updates the player's username if the provided old username matches the current one.
-     *
-     * @param oldUsername  the caller's guess at the current username; must match exactly (case-sensitive)
-     * @param newUsername  the desired new username
-     *
-     * If oldUsername matches the current username, the username is changed to newUsername.
-     * If it does not match, the username remains unchanged.
-     */
     public void updateUsername(String oldUsername, String newUsername) {
         if (oldUsername != null && oldUsername.equals(this.username)) {
             this.username = newUsername;
@@ -85,7 +76,7 @@ public class Player {
 
     // ── Static Validation Methods ──
 
-    public static boolean isValidUsername(String username) {
+    public static boolean isValidUsername(String username) { // Not sure if this will be in player but should be a function that is used in setters.
         if (username == null || username.isEmpty()) {
             return false;
         }
@@ -95,7 +86,7 @@ public class Player {
         return username.matches("^[a-zA-Z0-9_]+$");
     }
 
-    public static boolean isUsernameUnique(String username, Player[] existingPlayers) {
+    public static boolean isUsernameUnique(String username, Player[] existingPlayers) { // Not sure if this will be in player but should be a function that is used in setters.
         if (username == null) {
             return false;
         }
@@ -107,14 +98,14 @@ public class Player {
         return true;
     }
 
-    public static boolean isValidEmail(String email) {
+    public static boolean isValidEmail(String email) { // Not sure if this will be in player but should be a function that is used in setters.
         if (email == null || email.isEmpty()) {
             return false;
         }
         return email.matches("^[a-zA-Z0-9]+@[a-zA-Z]+\\.[a-zA-Z]+$");
     }
 
-    public static boolean isValidPassword(String password) {
+    public static boolean isValidPassword(String password) { // Not sure if this will be in player but should be a function that is used in setters.
         if (password == null || password.isEmpty()) {
             return false;
         }
@@ -124,14 +115,14 @@ public class Player {
         return !password.contains(" ");
     }
 
-    public static boolean isValidPlayerId(String playerId) {
+    public static boolean isValidPlayerId(String playerId) { // Not sure if this will be in player but should be a function that is used in setters.
         if (playerId == null || playerId.isEmpty()) {
             return false;
         }
         return playerId.matches("^[0-9]{4}$");
     }
 
-    public static boolean isPlayerIdUnique(String playerId, Player[] existingPlayers) {
+    public static boolean isPlayerIdUnique(String playerId, Player[] existingPlayers) { // Not sure if this will be in player but should be a function that is used in setters.
         if (playerId == null) {
             return false;
         }
