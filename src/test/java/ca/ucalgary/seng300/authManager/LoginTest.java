@@ -1,5 +1,4 @@
 package ca.ucalgary.seng300.authManager;
-
 import ca.ucalgary.seng300.PlayerProfile;
 import ca.ucalgary.seng300.Service.AuthManager;
 import org.junit.jupiter.api.BeforeEach;
